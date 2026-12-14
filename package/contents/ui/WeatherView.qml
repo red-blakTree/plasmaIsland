@@ -16,9 +16,11 @@ Item {
 
     readonly property bool ready: !!weather && weather.available
 
-    implicitWidth: Math.round(420 * u)
+    // The card follows its content: as wide as the longest line (clamped so it never looks
+    // cramped and very long city names elide instead of stretching it off-screen) and as tall
+    // as the rows it actually shows — Amap has no AQI, sun times or 24 h chart.
     readonly property bool hasHistory: !!weather && !!weather.history && weather.history.length > 1
-    // The card follows what is actually shown: Amap has no AQI, sun times or history.
+    implicitWidth: Math.round(Math.max(320 * u, Math.min(560 * u, content.implicitWidth + 32 * u)))
     implicitHeight: ready ? Math.round(content.implicitHeight + 32 * u) : Math.round(96 * u)
 
     readonly property color dim: "#9a9a9a"
