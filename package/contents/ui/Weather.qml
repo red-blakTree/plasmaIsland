@@ -30,8 +30,17 @@ Item {
     property string condition: ""     // msgid for t.tr(), or the server's own text
     property string iconName: "weather-none-available"
     property string placeName: ""
-    // [{ time: Date, high, low, iconName }]
+    // [{ time: Date, high, low, iconName, nightIconName }]
     property var daily: []
+    property int aqi: -1               // NMC air quality index, -1 when unknown
+    property string sunrise: ""        // "06:57", NMC only
+    property string sunset: ""
+    property string updated: ""        // publish / report time, "17:15"
+    property string dayText: ""        // today's daytime and nighttime conditions
+    property string nightText: ""
+    property string dayWind: ""
+    property string nightWind: ""
+    property var history: []           // past 24 h temperatures, oldest first (NMC only)
     property string resolvedStationId: ""
 
     readonly property bool available: !isNaN(temperature)
@@ -56,6 +65,15 @@ Item {
         windSpeed = NaN;
         windText = "";
         daily = [];
+        aqi = -1;
+        sunrise = "";
+        sunset = "";
+        updated = "";
+        dayText = "";
+        nightText = "";
+        dayWind = "";
+        nightWind = "";
+        history = [];
         failed = false;
         iconName = "weather-none-available";
     }
@@ -205,6 +223,16 @@ Item {
             weather.condition = conditionFor(img, current.info);
             weather.iconName = iconFor(img, night);
 
+            weather.sunrise = timePart(sun.sunrise);
+            weather.sunset = timePart(sun.sunset);
+            weather.updated = timePart(real.publish_time);
+            const airAqi = toNumber((d.air || {}).aqi);
+            weather.aqi = isNaN(airAqi) ? -1 : Math.round(airAqi);
+            weather.dayText = partText(today && today.day);
+            weather.nightText = partText(today && today.night);
+            weather.dayWind = windLabel(today && today.day && today.day.wind);
+            weather.nightWind = windLabel(today && today.night && today.night.wind);
+
             weather.high = today && today.day && today.day.weather
                 ? toNumber(today.day.weather.temperature) : NaN;
             weather.low = today && today.night && today.night.weather
@@ -230,10 +258,23 @@ Item {
                     time: parseDate(entry.date),
                     high: toNumber(day.temperature),
                     low: entry.night && entry.night.weather ? toNumber(entry.night.weather.temperature) : NaN,
-                    iconName: iconFor(day.img, false)
+                    iconName: iconFor(day.img, false),
+                    nightIconName: entry.night && entry.night.weather
+                        && isValidImg(entry.night.weather.img)
+                        ? iconFor(entry.night.weather.img, true) : ""
                 });
             }
             weather.daily = days;
+
+            const passed = Array.isArray(d.passedchart) ? d.passedchart : [];
+            const history = [];
+            for (let i = passed.length - 1; i >= 0; i--) {
+                const t = toNumber(passed[i].temperature);
+                if (!isNaN(t)) {
+                    history.push(t);
+                }
+            }
+            weather.history = history;
         });
     }
 
@@ -313,10 +354,8 @@ Item {
             const humidity = toNumber(live.humidity);
             weather.humidity = isNaN(humidity) ? -1 : Math.round(humidity);
             weather.windSpeed = NaN;
-            const direction = amapText(live.winddirection);
-            const power = amapText(live.windpower);
-            weather.windText = (direction && direction !== "无风向" ? direction + "风 " : "")
-                + (power ? power + "级" : "");
+            weather.windText = amapWind(live.winddirection, live.windpower);
+            weather.updated = timePart(amapText(live.reporttime));
             const province = amapText(live.province);
             const cityName = amapText(live.city);
             weather.placeName = cityName
@@ -349,15 +388,22 @@ Item {
             }
             const today = casts[0];
             weather.high = toNumber(today.daytemp);
+            weather.updated = weather.updated || timePart(amapText(forecast.reporttime));
+            weather.dayText = conditionForAmap(amapText(today.dayweather));
+            weather.nightText = conditionForAmap(amapText(today.nightweather));
+            weather.dayWind = amapWind(today.daywind, today.daypower);
+            weather.nightWind = amapWind(today.nightwind, today.nightpower);
             weather.low = toNumber(today.nighttemp);
             const days = [];
             for (let i = 1; i < casts.length && days.length < 6; i++) {
                 const cast = casts[i];
+                const nightWeather = amapText(cast.nightweather);
                 days.push({
                     time: parseDate(cast.date),
                     high: toNumber(cast.daytemp),
                     low: toNumber(cast.nighttemp),
-                    iconName: iconForAmap(amapText(cast.dayweather), false)
+                    iconName: iconForAmap(amapText(cast.dayweather), false),
+                    nightIconName: nightWeather ? iconForAmap(nightWeather, true) : ""
                 });
             }
             weather.daily = days;
@@ -391,6 +437,40 @@ Item {
 
     function isValidImg(img) {
         return img !== undefined && img !== null && img !== "" && String(img) !== "9999";
+    }
+
+    // "2026-12-14 17:15" or "2026-12-14 17:15:00" → "17:15".
+    function timePart(s) {
+        const m = /(\d+):(\d+)/.exec(s || "");
+        return m ? m[1] + ":" + m[2] : "";
+    }
+
+    // NMC reports wind as a direction and a power, both possibly "9999".
+    function windLabel(wind) {
+        if (!wind) {
+            return "";
+        }
+        const dir = wind.direct && String(wind.direct) !== "9999" ? String(wind.direct) : "";
+        const power = wind.power && String(wind.power) !== "9999" ? String(wind.power) : "";
+        return dir && power ? dir + " " + power : (dir || power);
+    }
+
+    // Today's forecast part: NMC's detail[0].day or .night.
+    function partText(part) {
+        const w = part && part.weather;
+        return w ? conditionFor(w.img, w.info) : "";
+    }
+
+    // Amap: "东北" + "3-4" → "东北风 3-4级".
+    function amapWind(direction, power) {
+        const dir = amapText(direction);
+        const pw = amapText(power);
+        const label = dir && dir !== "无风向" ? (dir.endsWith("风") ? dir : dir + "风") : "";
+        const force = pw ? (pw.endsWith("级") ? pw : pw + "级") : "";
+        if (label && force) {
+            return label + " " + force;
+        }
+        return label || force;
     }
 
     // "2026-11-15 06:58" and "2026-11-15" are local to the city.

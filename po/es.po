@@ -319,3 +319,27 @@ msgstr "Reservar siempre espacio para la píldora desplegada"
 #: package/contents/ui/configGeneral.qml
 msgid "Off: the widget takes only the width of the time and grows on hover. On: neighbouring widgets never move."
 msgstr "Desactivado: el widget ocupa solo el ancho de la hora y crece al pasar el ratón. Activado: los widgets vecinos nunca se mueven."
+
+#: package/contents/ui/WeatherView.qml
+msgid "Sunrise %1"
+msgstr "Amanecer %1"
+
+#: package/contents/ui/WeatherView.qml
+msgid "Sunset %1"
+msgstr "Atardecer %1"
+
+#: package/contents/ui/WeatherView.qml
+msgid "Updated %1"
+msgstr "Actualizado %1"
+
+#: package/contents/ui/WeatherView.qml
+msgid "Day %1"
+msgstr "Día %1"
+
+#: package/contents/ui/WeatherView.qml
+msgid "Night %1"
+msgstr "Noche %1"
+
+#: package/contents/ui/WeatherView.qml
+msgid "Past 24 hours"
+msgstr "Últimas 24 horas"

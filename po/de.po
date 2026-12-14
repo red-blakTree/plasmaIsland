@@ -319,3 +319,27 @@ msgstr "Immer Platz für die aufgeklappte Kapsel freihalten"
 #: package/contents/ui/configGeneral.qml
 msgid "Off: the widget takes only the width of the time and grows on hover. On: neighbouring widgets never move."
 msgstr "Aus: Das Widget ist nur so breit wie die Uhrzeit und wächst beim Überfahren. An: Benachbarte Widgets bewegen sich nie."
+
+#: package/contents/ui/WeatherView.qml
+msgid "Sunrise %1"
+msgstr "Sonnenaufgang %1"
+
+#: package/contents/ui/WeatherView.qml
+msgid "Sunset %1"
+msgstr "Sonnenuntergang %1"
+
+#: package/contents/ui/WeatherView.qml
+msgid "Updated %1"
+msgstr "Aktualisiert %1"
+
+#: package/contents/ui/WeatherView.qml
+msgid "Day %1"
+msgstr "Tag %1"
+
+#: package/contents/ui/WeatherView.qml
+msgid "Night %1"
+msgstr "Nacht %1"
+
+#: package/contents/ui/WeatherView.qml
+msgid "Past 24 hours"
+msgstr "Letzte 24 Stunden"

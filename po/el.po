@@ -319,3 +319,27 @@ msgstr "Πάντα κράτηση χώρου για την ανεπτυγμέν�
 #: package/contents/ui/configGeneral.qml
 msgid "Off: the widget takes only the width of the time and grows on hover. On: neighbouring widgets never move."
 msgstr "Ανενεργό: το γραφικό στοιχείο πιάνει μόνο το πλάτος της ώρας και μεγαλώνει στο hover. Ενεργό: τα γειτονικά στοιχεία δεν μετακινούνται ποτέ."
+
+#: package/contents/ui/WeatherView.qml
+msgid "Sunrise %1"
+msgstr "Ανατολή %1"
+
+#: package/contents/ui/WeatherView.qml
+msgid "Sunset %1"
+msgstr "Δύση %1"
+
+#: package/contents/ui/WeatherView.qml
+msgid "Updated %1"
+msgstr "Ενημερώθηκε %1"
+
+#: package/contents/ui/WeatherView.qml
+msgid "Day %1"
+msgstr "Ημέρα %1"
+
+#: package/contents/ui/WeatherView.qml
+msgid "Night %1"
+msgstr "Νύχτα %1"
+
+#: package/contents/ui/WeatherView.qml
+msgid "Past 24 hours"
+msgstr "Τελευταίες 24 ώρες"
