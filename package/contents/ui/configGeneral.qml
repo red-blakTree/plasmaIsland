@@ -29,6 +29,12 @@ KCM.SimpleKCM {
     property bool searchDone: false
     property bool ready: false
     property int searchSeq: 0
+    // NMC's autocomplete matches pinyin and, for some city names (东莞, 汕头, …), returns
+    // unrelated stations. Its station list has the Chinese names, so when the autocomplete
+    // misses we fetch that list once and search it locally from then on.
+    property var stationIndex: null      // [{ stationId, city, province }]
+    property bool indexLoading: false
+    property bool indexFailed: false
 
     readonly property var languageCodes: ["", "en", "ru", "es", "de", "el", "zh_CN"]
     readonly property bool amapMode: cfg_weatherProvider === "amap"
@@ -103,6 +109,12 @@ KCM.SimpleKCM {
             page.searchDone = false;
             return;
         }
+        if (page.stationIndex !== null) {
+            page.searchNmcIndex(query);
+            if (cityResults.count > 0) {
+                return;
+            }
+        }
         const seq = ++page.searchSeq;
         const stamp = Date.now();
         const xhr = new XMLHttpRequest();
@@ -112,28 +124,141 @@ KCM.SimpleKCM {
             }
             cityResults.clear();
             page.searchDone = true;
-            if (xhr.status !== 200) {
-                return;
-            }
             let data = null;
-            try {
-                data = JSON.parse(xhr.responseText);
-            } catch (e) {
-                return;
-            }
-            if (!data || data.code !== 0 || !Array.isArray(data.data)) {
-                return;
-            }
-            for (const item of data.data) {
-                const parts = typeof item === "string" ? item.split("|") : [];
-                if (parts.length >= 6) {
-                    cityResults.append({ stationId: parts[0], city: parts[1], province: parts[2] });
+            if (xhr.status === 200) {
+                try {
+                    data = JSON.parse(xhr.responseText);
+                } catch (e) {
+                    data = null;
                 }
+            }
+            if (data && data.code === 0 && Array.isArray(data.data)) {
+                for (const item of data.data) {
+                    const parts = typeof item === "string" ? item.split("|") : [];
+                    if (parts.length >= 6) {
+                        cityResults.append({ stationId: parts[0], city: parts[1], province: parts[2] });
+                    }
+                }
+            }
+            // Only Chinese input needs the local list: the autocomplete handles pinyin well.
+            if (data && data.code === 0 && /[\u4e00-\u9fff]/.test(query) && !page.nmcStartsWith(query)) {
+                page.loadNmcIndex();
             }
         };
         xhr.open("GET", "https://www.nmc.cn/essearch/api/autocomplete?q=" + encodeURIComponent(query)
                  + "&limit=10&timestamp=" + stamp + "&_=" + stamp);
         xhr.send();
+    }
+
+    // True when the autocomplete found a city whose name starts with the query.
+    function nmcStartsWith(query) {
+        for (let i = 0; i < cityResults.count; i++) {
+            if (cityResults.get(i).city.indexOf(query) === 0) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    // One request per province; Qt queues them, so all 34 are sent at once.
+    function loadNmcIndex() {
+        if (page.indexLoading || page.indexFailed || page.stationIndex !== null) {
+            return;
+        }
+        page.indexLoading = true;
+        const xhr = new XMLHttpRequest();
+        xhr.onreadystatechange = () => {
+            if (xhr.readyState !== XMLHttpRequest.DONE) {
+                return;
+            }
+            let provinces = null;
+            if (xhr.status === 200) {
+                try {
+                    provinces = JSON.parse(xhr.responseText);
+                } catch (e) {
+                    provinces = null;
+                }
+            }
+            if (!Array.isArray(provinces) || provinces.length === 0) {
+                page.indexLoading = false;
+                page.indexFailed = true;
+                return;
+            }
+            let remaining = provinces.length;
+            const stations = [];
+            for (const province of provinces) {
+                const req = new XMLHttpRequest();
+                req.onreadystatechange = () => {
+                    if (req.readyState !== XMLHttpRequest.DONE) {
+                        return;
+                    }
+                    if (req.status === 200) {
+                        try {
+                            const list = JSON.parse(req.responseText);
+                            if (Array.isArray(list)) {
+                                for (const s of list) {
+                                    if (s && s.code && s.city) {
+                                        stations.push({ stationId: s.code, city: s.city, province: s.province || "" });
+                                    }
+                                }
+                            }
+                        } catch (e) {
+                        }
+                    }
+                    if (--remaining > 0) {
+                        return;
+                    }
+                    page.indexLoading = false;
+                    if (stations.length === 0) {
+                        page.indexFailed = true;
+                        return;
+                    }
+                    page.stationIndex = stations;
+                    const query = citySearch.text.trim();
+                    if (query !== "" && page.searchDone) {
+                        page.searchNmcIndex(query);
+                    }
+                };
+                req.open("GET", "https://www.nmc.cn/rest/province/" + encodeURIComponent(province.code));
+                req.send();
+            }
+        };
+        xhr.open("GET", "https://www.nmc.cn/rest/province");
+        xhr.send();
+    }
+
+    // Exact name first, then names starting with the query, then names containing it.
+    function searchNmcIndex(query) {
+        const tiers = [[], [], []];
+        for (const station of page.stationIndex) {
+            if (station.city === query) {
+                tiers[0].push(station);
+            } else if (station.city.indexOf(query) === 0) {
+                tiers[1].push(station);
+            } else if (station.city.indexOf(query) > 0) {
+                tiers[2].push(station);
+            }
+        }
+        // Bind the station of an exactly typed name, so the widget can fetch it even when the
+        // result is never clicked (the applet's own lookup is the broken one).
+        if (tiers[0].length > 0 && page.cfg_stationId === "" && page.cfg_city === query) {
+            page.cfg_stationId = tiers[0][0].stationId;
+        }
+        const seen = {};
+        cityResults.clear();
+        for (const tier of tiers) {
+            for (const station of tier) {
+                if (cityResults.count === 10) {
+                    break;
+                }
+                if (!seen[station.stationId]) {
+                    seen[station.stationId] = true;
+                    cityResults.append(station);
+                }
+            }
+        }
+        page.searchSeq++;      // drop an autocomplete reply that may still be in flight
+        page.searchDone = true;
     }
 
     function searchAmapCities() {
