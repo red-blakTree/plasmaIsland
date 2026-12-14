@@ -16,7 +16,7 @@ Item {
 
     readonly property bool ready: !!weather && weather.available
 
-    implicitWidth: Math.round(360 * u)
+    implicitWidth: Math.round(420 * u)
     readonly property bool hasHistory: !!weather && !!weather.history && weather.history.length > 1
     // The card follows what is actually shown: Amap has no AQI, sun times or history.
     implicitHeight: ready ? Math.round(content.implicitHeight + 32 * u) : Math.round(96 * u)
