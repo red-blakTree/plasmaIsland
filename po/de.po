@@ -307,3 +307,15 @@ msgstr "Geben Sie einen Amap-Webdienst-Schlüssel ein, um Städte zu suchen."
 #: package/contents/ui/Weather.qml
 msgid "Windy"
 msgstr "Windig"
+
+#: package/contents/ui/configGeneral.qml
+msgid "Panel space:"
+msgstr "Platz in der Leiste:"
+
+#: package/contents/ui/configGeneral.qml
+msgid "Always reserve room for the expanded pill"
+msgstr "Immer Platz für die aufgeklappte Kapsel freihalten"
+
+#: package/contents/ui/configGeneral.qml
+msgid "Off: the widget takes only the width of the time and grows on hover. On: neighbouring widgets never move."
+msgstr "Aus: Das Widget ist nur so breit wie die Uhrzeit und wächst beim Überfahren. An: Benachbarte Widgets bewegen sich nie."

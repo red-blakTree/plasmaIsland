@@ -307,3 +307,15 @@ msgstr "Εισαγάγετε ένα κλειδί υπηρεσίας ιστού A
 #: package/contents/ui/Weather.qml
 msgid "Windy"
 msgstr "Ανεμώδης"
+
+#: package/contents/ui/configGeneral.qml
+msgid "Panel space:"
+msgstr "Χώρος στο πάνελ:"
+
+#: package/contents/ui/configGeneral.qml
+msgid "Always reserve room for the expanded pill"
+msgstr "Πάντα κράτηση χώρου για την ανεπτυγμένη κάψουλα"
+
+#: package/contents/ui/configGeneral.qml
+msgid "Off: the widget takes only the width of the time and grows on hover. On: neighbouring widgets never move."
+msgstr "Ανενεργό: το γραφικό στοιχείο πιάνει μόνο το πλάτος της ώρας και μεγαλώνει στο hover. Ενεργό: τα γειτονικά στοιχεία δεν μετακινούνται ποτέ."

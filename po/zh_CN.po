@@ -307,3 +307,15 @@ msgstr "请填写高德 Web 服务 Key 后再搜索城市。"
 #: package/contents/ui/Weather.qml
 msgid "Windy"
 msgstr "有风"
+
+#: package/contents/ui/configGeneral.qml
+msgid "Panel space:"
+msgstr "面板空间："
+
+#: package/contents/ui/configGeneral.qml
+msgid "Always reserve room for the expanded pill"
+msgstr "始终为展开的胶囊预留空间"
+
+#: package/contents/ui/configGeneral.qml
+msgid "Off: the widget takes only the width of the time and grows on hover. On: neighbouring widgets never move."
+msgstr "关闭：组件只占时间的宽度，悬停时展开。开启：相邻组件永不移动。"

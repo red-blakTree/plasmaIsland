@@ -307,3 +307,15 @@ msgstr "Введите ключ веб-службы Amap для поиска г�
 #: package/contents/ui/Weather.qml
 msgid "Windy"
 msgstr "Ветрено"
+
+#: package/contents/ui/configGeneral.qml
+msgid "Panel space:"
+msgstr "Место в панели:"
+
+#: package/contents/ui/configGeneral.qml
+msgid "Always reserve room for the expanded pill"
+msgstr "Всегда резервировать место под раскрытую пилюлю"
+
+#: package/contents/ui/configGeneral.qml
+msgid "Off: the widget takes only the width of the time and grows on hover. On: neighbouring widgets never move."
+msgstr "Выкл.: виджет занимает только ширину времени и раздвигается при наведении. Вкл.: соседние виджеты никогда не сдвигаются."

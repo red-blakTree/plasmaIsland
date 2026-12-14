@@ -6,6 +6,16 @@
 
 KDE Plasma 6 顶部面板上的「灵动岛」风格胶囊组件。
 
+**[在 KDE Store 上获取](https://store.kde.org/p/2381160/)** · 或在 Plasma 中：*添加组件 → 获取新组件 → 下载新 Plasma 组件* → 搜索「Plasma Island」。
+
+| 平时 | 悬停 |
+|---|---|
+| ![平时：时间](screenshots/1-rest.png) | ![悬停：天气和日期](screenshots/2-hover.png) |
+
+![媒体卡片](screenshots/3-player.png)
+![天气卡片](screenshots/4-weather.png)
+![带世界时钟的月历](screenshots/5-calendar.png)
+
 - **平时**：黑色胶囊显示时间；播放音乐时带一个跳动的均衡器。
 - **悬停**：向两侧弹开——左侧天气，右侧日期。
 - **点击时间**：下方展开同色卡片，显示正在播放的内容——封面、标题、艺术家、可点击或拖动跳转的进度条，以及上一首 / 播放暂停 / 下一首。在卡片上滚动可调节播放器音量；点击封面可把播放器窗口切到前台。
@@ -21,6 +31,8 @@ KDE Plasma 6 顶部面板上的「灵动岛」风格胶囊组件。
 默认天气数据来自[中国气象局](https://www.nmc.cn)（免费、无需账号），每 15 分钟刷新，覆盖中国城市，提供实况和 7 天预报。也可以在设置中改用[高德天气](https://lbs.amap.com/api/webservice/guide/api/weatherinfo)：填入高德 **Web 服务** Key 后即可按城市搜索，每 30 分钟刷新，提供实况和 4 天预报；高德没有体感温度和数值风速，风力以等级显示。温度单位（°C/°F）跟随系统区域设置。时间格式（12/24 小时制）和日期格式默认跟随系统区域设置，可在设置中修改。
 
 ## 安装
+
+也可从 [KDE Store](https://store.kde.org/p/2381160/) 获取（见上方），或从源码安装：
 
 ```sh
 ./install.sh
@@ -66,5 +78,5 @@ kpackagetool6 -t Plasma/Applet -r io.github.luminarysrc.plasmaisland
 ## 说明
 
 - 专为水平（顶部）面板设计。
-- 胶囊会在面板中预留展开后的宽度，因此动画时相邻组件不会移动。
+- 平时胶囊只占时间的宽度，悬停时展开；左右各放一个弹性间隔时胶囊保持居中。若希望相邻组件永不移动，请开启 **面板空间 → 始终为展开的胶囊预留空间**。
 - 使用 `org.kde.plasma.private.mpris`，这是 Plasma 的私有媒体模块（内置媒体播放器组件也用它）。未来的 Plasma 版本可能改变它。
