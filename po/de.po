@@ -343,3 +343,71 @@ msgstr "Nacht %1"
 #: package/contents/ui/WeatherView.qml
 msgid "Past 24 hours"
 msgstr "Letzte 24 Stunden"
+
+#: package/contents/config/config.qml
+msgid "Pomodoro"
+msgstr "Pomodoro"
+
+#: package/contents/ui/configPomodoro.qml
+msgid "Focus:"
+msgstr "Fokus:"
+
+#: package/contents/ui/configPomodoro.qml
+msgid "Short break:"
+msgstr "Kurze Pause:"
+
+#: package/contents/ui/configPomodoro.qml
+msgid "Long break:"
+msgstr "Lange Pause:"
+
+#: package/contents/ui/configPomodoro.qml
+msgid "Long break after:"
+msgstr "Lange Pause nach:"
+
+#: package/contents/ui/configPomodoro.qml
+msgid "Phases:"
+msgstr "Phasen:"
+
+#: package/contents/ui/configPomodoro.qml
+msgid "Start the next phase automatically"
+msgstr "Die nächste Phase automatisch starten"
+
+#: package/contents/ui/configPomodoro.qml
+msgid "%1 min"
+msgstr "%1 Min."
+
+#: package/contents/ui/configPomodoro.qml
+msgid "%1 focus periods"
+msgstr "%1 Fokusphasen"
+
+#: package/contents/ui/PomodoroView.qml
+msgid "Focus"
+msgstr "Fokus"
+
+#: package/contents/ui/PomodoroView.qml
+msgid "Short break"
+msgstr "Kurze Pause"
+
+#: package/contents/ui/PomodoroView.qml
+msgid "Long break"
+msgstr "Lange Pause"
+
+#: package/contents/ui/PomodoroView.qml
+msgid "Round %1 of %2"
+msgstr "Runde %1 von %2"
+
+#: package/contents/ui/PomodoroView.qml
+msgid "Start"
+msgstr "Start"
+
+#: package/contents/ui/PomodoroView.qml
+msgid "Pause"
+msgstr "Pause"
+
+#: package/contents/ui/PomodoroView.qml
+msgid "Skip"
+msgstr "Überspringen"
+
+#: package/contents/ui/PomodoroView.qml
+msgid "Reset"
+msgstr "Zurücksetzen"

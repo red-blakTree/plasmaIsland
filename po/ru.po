@@ -343,3 +343,71 @@ msgstr "Ночь %1"
 #: package/contents/ui/WeatherView.qml
 msgid "Past 24 hours"
 msgstr "Последние 24 часа"
+
+#: package/contents/config/config.qml
+msgid "Pomodoro"
+msgstr "Помодоро"
+
+#: package/contents/ui/configPomodoro.qml
+msgid "Focus:"
+msgstr "Фокус:"
+
+#: package/contents/ui/configPomodoro.qml
+msgid "Short break:"
+msgstr "Короткий перерыв:"
+
+#: package/contents/ui/configPomodoro.qml
+msgid "Long break:"
+msgstr "Длинный перерыв:"
+
+#: package/contents/ui/configPomodoro.qml
+msgid "Long break after:"
+msgstr "Длинный перерыв после:"
+
+#: package/contents/ui/configPomodoro.qml
+msgid "Phases:"
+msgstr "Фазы:"
+
+#: package/contents/ui/configPomodoro.qml
+msgid "Start the next phase automatically"
+msgstr "Автоматически начинать следующую фазу"
+
+#: package/contents/ui/configPomodoro.qml
+msgid "%1 min"
+msgstr "%1 мин"
+
+#: package/contents/ui/configPomodoro.qml
+msgid "%1 focus periods"
+msgstr "%1 периодов фокуса"
+
+#: package/contents/ui/PomodoroView.qml
+msgid "Focus"
+msgstr "Фокус"
+
+#: package/contents/ui/PomodoroView.qml
+msgid "Short break"
+msgstr "Короткий перерыв"
+
+#: package/contents/ui/PomodoroView.qml
+msgid "Long break"
+msgstr "Длинный перерыв"
+
+#: package/contents/ui/PomodoroView.qml
+msgid "Round %1 of %2"
+msgstr "Раунд %1 из %2"
+
+#: package/contents/ui/PomodoroView.qml
+msgid "Start"
+msgstr "Старт"
+
+#: package/contents/ui/PomodoroView.qml
+msgid "Pause"
+msgstr "Пауза"
+
+#: package/contents/ui/PomodoroView.qml
+msgid "Skip"
+msgstr "Пропустить"
+
+#: package/contents/ui/PomodoroView.qml
+msgid "Reset"
+msgstr "Сброс"

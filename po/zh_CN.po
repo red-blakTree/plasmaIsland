@@ -343,3 +343,71 @@ msgstr "夜间 %1"
 #: package/contents/ui/WeatherView.qml
 msgid "Past 24 hours"
 msgstr "过去 24 小时"
+
+#: package/contents/config/config.qml
+msgid "Pomodoro"
+msgstr "番茄钟"
+
+#: package/contents/ui/configPomodoro.qml
+msgid "Focus:"
+msgstr "专注："
+
+#: package/contents/ui/configPomodoro.qml
+msgid "Short break:"
+msgstr "短休息："
+
+#: package/contents/ui/configPomodoro.qml
+msgid "Long break:"
+msgstr "长休息："
+
+#: package/contents/ui/configPomodoro.qml
+msgid "Long break after:"
+msgstr "长休息前："
+
+#: package/contents/ui/configPomodoro.qml
+msgid "Phases:"
+msgstr "阶段："
+
+#: package/contents/ui/configPomodoro.qml
+msgid "Start the next phase automatically"
+msgstr "自动进入下一段"
+
+#: package/contents/ui/configPomodoro.qml
+msgid "%1 min"
+msgstr "%1 分钟"
+
+#: package/contents/ui/configPomodoro.qml
+msgid "%1 focus periods"
+msgstr "%1 次专注"
+
+#: package/contents/ui/PomodoroView.qml
+msgid "Focus"
+msgstr "专注"
+
+#: package/contents/ui/PomodoroView.qml
+msgid "Short break"
+msgstr "短休息"
+
+#: package/contents/ui/PomodoroView.qml
+msgid "Long break"
+msgstr "长休息"
+
+#: package/contents/ui/PomodoroView.qml
+msgid "Round %1 of %2"
+msgstr "第 %1 / %2 个番茄"
+
+#: package/contents/ui/PomodoroView.qml
+msgid "Start"
+msgstr "开始"
+
+#: package/contents/ui/PomodoroView.qml
+msgid "Pause"
+msgstr "暂停"
+
+#: package/contents/ui/PomodoroView.qml
+msgid "Skip"
+msgstr "跳过"
+
+#: package/contents/ui/PomodoroView.qml
+msgid "Reset"
+msgstr "重置"

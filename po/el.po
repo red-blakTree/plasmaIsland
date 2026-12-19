@@ -343,3 +343,71 @@ msgstr "Νύχτα %1"
 #: package/contents/ui/WeatherView.qml
 msgid "Past 24 hours"
 msgstr "Τελευταίες 24 ώρες"
+
+#: package/contents/config/config.qml
+msgid "Pomodoro"
+msgstr "Pomodoro"
+
+#: package/contents/ui/configPomodoro.qml
+msgid "Focus:"
+msgstr "Εστίαση:"
+
+#: package/contents/ui/configPomodoro.qml
+msgid "Short break:"
+msgstr "Μικρό διάλειμμα:"
+
+#: package/contents/ui/configPomodoro.qml
+msgid "Long break:"
+msgstr "Μεγάλο διάλειμμα:"
+
+#: package/contents/ui/configPomodoro.qml
+msgid "Long break after:"
+msgstr "Μεγάλο διάλειμμα μετά από:"
+
+#: package/contents/ui/configPomodoro.qml
+msgid "Phases:"
+msgstr "Φάσεις:"
+
+#: package/contents/ui/configPomodoro.qml
+msgid "Start the next phase automatically"
+msgstr "Αυτόματη έναρξη της επόμενης φάσης"
+
+#: package/contents/ui/configPomodoro.qml
+msgid "%1 min"
+msgstr "%1 λεπτά"
+
+#: package/contents/ui/configPomodoro.qml
+msgid "%1 focus periods"
+msgstr "%1 περίοδοι εστίασης"
+
+#: package/contents/ui/PomodoroView.qml
+msgid "Focus"
+msgstr "Εστίαση"
+
+#: package/contents/ui/PomodoroView.qml
+msgid "Short break"
+msgstr "Μικρό διάλειμμα"
+
+#: package/contents/ui/PomodoroView.qml
+msgid "Long break"
+msgstr "Μεγάλο διάλειμμα"
+
+#: package/contents/ui/PomodoroView.qml
+msgid "Round %1 of %2"
+msgstr "Γύρος %1 από %2"
+
+#: package/contents/ui/PomodoroView.qml
+msgid "Start"
+msgstr "Έναρξη"
+
+#: package/contents/ui/PomodoroView.qml
+msgid "Pause"
+msgstr "Παύση"
+
+#: package/contents/ui/PomodoroView.qml
+msgid "Skip"
+msgstr "Παράλειψη"
+
+#: package/contents/ui/PomodoroView.qml
+msgid "Reset"
+msgstr "Επαναφορά"
