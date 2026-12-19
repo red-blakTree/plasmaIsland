@@ -38,16 +38,17 @@ Item {
     readonly property bool eqVisible: playing && !wide && !toast
     readonly property real eqWidth: Math.round(fontSize * 0.95)
 
-    // Pomodoro chip next to the time: the icon is always shown, the countdown while a phase
-    // has been started. The equalizer shares the same row on its left.
+    // Pomodoro: while a phase is started a tomato and the countdown sit next to the time;
+    // when idle the tomato only appears next to the date while the pill is open on hover.
     readonly property var pomodoro: app.pomodoro
     readonly property bool timerStarted: !!pomodoro && pomodoro.started
+    readonly property real timerIconSize: Math.round(pillHeight * 0.62)
     readonly property real rightGap: Math.round(fontSize * 0.45)
     readonly property real rightWidth: rightRow.implicitWidth
-    readonly property real extraRight: rightGap + rightWidth
+    readonly property real extraRight: rightWidth > 0 ? rightGap + rightWidth : 0
 
     // Both sides reserve the wider of the two, so the time stays dead centre.
-    readonly property real sideWidth: Math.max(weatherRow.implicitWidth, dateLabel.implicitWidth)
+    readonly property real sideWidth: Math.max(weatherRow.implicitWidth, dateRow.implicitWidth)
     readonly property real restWidth: timeLabel.implicitWidth + 2 * pad + extraRight
     readonly property real wideWidth: timeLabel.implicitWidth + extraRight + 2 * (sideWidth + gap) + 2 * pad
 
@@ -109,9 +110,13 @@ Item {
     property string closedMode: ""
 
     function timerAt(x) {
-        const pos = timerRow.mapToItem(pill, 0, 0);
+        const item = timerStarted ? timerRow : (wide ? idleTomato : null);
+        if (!item) {
+            return false;
+        }
+        const pos = item.mapToItem(pill, 0, 0);
         const margin = Math.round(fontSize * 0.35);
-        return x >= pos.x - margin && x <= pos.x + timerRow.width + margin;
+        return x >= pos.x - margin && x <= pos.x + item.width + margin;
     }
     function zoneAt(x) {
         if (timerAt(x)) {
@@ -204,20 +209,22 @@ Item {
 
             Row {
                 id: timerRow
+                visible: island.timerStarted
                 anchors.verticalCenter: parent.verticalCenter
                 spacing: Math.round(island.fontSize * 0.25)
 
-                Kirigami.Icon {
+                Image {
                     anchors.verticalCenter: parent.verticalCenter
-                    width: Math.round(island.fontSize * 0.95)
+                    width: island.timerIconSize
                     height: width
-                    source: "chronometer"
-                    isMask: true
-                    color: island.sideColor
+                    source: Qt.resolvedUrl("../images/tomato.svg")
+                    sourceSize.width: width * 2
+                    sourceSize.height: height * 2
+                    smooth: true
+                    fillMode: Image.PreserveAspectFit
                 }
                 Text {
                     anchors.verticalCenter: parent.verticalCenter
-                    visible: island.timerStarted
                     text: island.timerStarted && island.pomodoro ? island.pomodoro.timeText : ""
                     color: island.sideColor
                     font.pixelSize: Math.round(island.fontSize * 0.8)
@@ -251,17 +258,35 @@ Item {
             }
         }
 
-        Text {
-            id: dateLabel
+        Row {
+            id: dateRow
             anchors.right: parent.right
             anchors.rightMargin: island.pad
             anchors.verticalCenter: parent.verticalCenter
-            text: island.app.dateText
-            color: island.sideColor
-            font.pixelSize: island.fontSize
-            font.weight: Font.Medium
+            spacing: island.rightGap
             opacity: island.wide ? 1 : 0
             Behavior on opacity { NumberAnimation { duration: 220 } }
+
+            Image {
+                id: idleTomato
+                anchors.verticalCenter: parent.verticalCenter
+                visible: !island.timerStarted
+                width: island.timerIconSize
+                height: width
+                source: Qt.resolvedUrl("../images/tomato.svg")
+                sourceSize.width: width * 2
+                sourceSize.height: height * 2
+                smooth: true
+                fillMode: Image.PreserveAspectFit
+            }
+            Text {
+                id: dateLabel
+                anchors.verticalCenter: parent.verticalCenter
+                text: island.app.dateText
+                color: island.sideColor
+                font.pixelSize: island.fontSize
+                font.weight: Font.Medium
+            }
         }
 
         // New-track toast: small art + "Title — Artist".
