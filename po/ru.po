@@ -411,3 +411,19 @@ msgstr "Пропустить"
 #: package/contents/ui/PomodoroView.qml
 msgid "Reset"
 msgstr "Сброс"
+
+#: package/contents/ui/configPomodoro.qml
+msgid "Rounds:"
+msgstr "Раунды:"
+
+#: package/contents/ui/configPomodoro.qml
+msgid "%1 rounds"
+msgstr "%1 раундов"
+
+#: package/contents/ui/configPomodoro.qml
+msgid "One round is a focus period plus its break."
+msgstr "Раунд — это период фокуса и следующий за ним перерыв."
+
+#: package/contents/ui/PomodoroView.qml
+msgid "Finished"
+msgstr "Завершено"

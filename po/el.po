@@ -411,3 +411,19 @@ msgstr "Παράλειψη"
 #: package/contents/ui/PomodoroView.qml
 msgid "Reset"
 msgstr "Επαναφορά"
+
+#: package/contents/ui/configPomodoro.qml
+msgid "Rounds:"
+msgstr "Γύροι:"
+
+#: package/contents/ui/configPomodoro.qml
+msgid "%1 rounds"
+msgstr "%1 γύροι"
+
+#: package/contents/ui/configPomodoro.qml
+msgid "One round is a focus period plus its break."
+msgstr "Ένας γύρος αποτελείται από μια περίοδο εστίασης και το διάλειμμά της."
+
+#: package/contents/ui/PomodoroView.qml
+msgid "Finished"
+msgstr "Ολοκληρώθηκε"

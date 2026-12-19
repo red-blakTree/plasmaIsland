@@ -394,7 +394,7 @@ msgstr "长休息"
 
 #: package/contents/ui/PomodoroView.qml
 msgid "Round %1 of %2"
-msgstr "第 %1 / %2 个番茄"
+msgstr "第 %1 / %2 轮"
 
 #: package/contents/ui/PomodoroView.qml
 msgid "Start"
@@ -411,3 +411,19 @@ msgstr "跳过"
 #: package/contents/ui/PomodoroView.qml
 msgid "Reset"
 msgstr "重置"
+
+#: package/contents/ui/configPomodoro.qml
+msgid "Rounds:"
+msgstr "轮数："
+
+#: package/contents/ui/configPomodoro.qml
+msgid "%1 rounds"
+msgstr "共 %1 轮"
+
+#: package/contents/ui/configPomodoro.qml
+msgid "One round is a focus period plus its break."
+msgstr "一轮 = 一次专注 + 紧随的休息（短休息或长休息）。"
+
+#: package/contents/ui/PomodoroView.qml
+msgid "Finished"
+msgstr "已完成"

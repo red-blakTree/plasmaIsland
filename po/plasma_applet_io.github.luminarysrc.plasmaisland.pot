@@ -410,3 +410,19 @@ msgstr ""
 #: package/contents/ui/PomodoroView.qml
 msgid "Reset"
 msgstr ""
+
+#: package/contents/ui/configPomodoro.qml
+msgid "Rounds:"
+msgstr ""
+
+#: package/contents/ui/configPomodoro.qml
+msgid "%1 rounds"
+msgstr ""
+
+#: package/contents/ui/configPomodoro.qml
+msgid "One round is a focus period plus its break."
+msgstr ""
+
+#: package/contents/ui/PomodoroView.qml
+msgid "Finished"
+msgstr ""
