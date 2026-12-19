@@ -1,7 +1,8 @@
 import QtQuick
 
-// The black card that springs out below the pill. It shows one of three views:
-// "player" (now playing), "weather" (details) or "calendar" (month + world clocks).
+// The black card that springs out below the pill. It shows one of four views:
+// "player" (now playing), "weather" (details), "calendar" (month + world clocks) or
+// "pomodoro" (focus timer).
 // The window follows the current view's size; only the black shape inside animates.
 Item {
     id: card
@@ -16,7 +17,8 @@ Item {
     readonly property int topGap: Math.round(6 * u)   // transparent strip between the panel and the card
 
     readonly property Item current: mode === "weather" ? weatherView
-                                  : mode === "calendar" ? calendarView : playerView
+                                  : mode === "calendar" ? calendarView
+                                  : mode === "pomodoro" ? pomodoroView : playerView
 
     width: current.implicitWidth
     height: topGap + current.implicitHeight
@@ -78,6 +80,15 @@ Item {
             timeFormat: card.app.shortTimeFormat
             u: card.u
             onConfigureRequested: card.configureRequested()
+        }
+
+        PomodoroView {
+            id: pomodoroView
+            anchors.fill: parent
+            visible: card.mode === "pomodoro"
+            pomodoro: card.app.pomodoro
+            language: card.app.language
+            u: card.u
         }
     }
 }

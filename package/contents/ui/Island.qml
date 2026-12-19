@@ -37,12 +37,19 @@ Item {
     // Equalizer next to the time while playing (resting state only).
     readonly property bool eqVisible: playing && !wide && !toast
     readonly property real eqWidth: Math.round(fontSize * 0.95)
-    readonly property real eqGap: Math.round(fontSize * 0.5)
+
+    // Pomodoro chip next to the time: the icon is always shown, the countdown while a phase
+    // has been started. The equalizer shares the same row on its left.
+    readonly property var pomodoro: app.pomodoro
+    readonly property bool timerStarted: !!pomodoro && pomodoro.started
+    readonly property real rightGap: Math.round(fontSize * 0.45)
+    readonly property real rightWidth: rightRow.implicitWidth
+    readonly property real extraRight: rightGap + rightWidth
 
     // Both sides reserve the wider of the two, so the time stays dead centre.
     readonly property real sideWidth: Math.max(weatherRow.implicitWidth, dateLabel.implicitWidth)
-    readonly property real restWidth: timeLabel.implicitWidth + 2 * pad + (eqVisible ? eqWidth + eqGap : 0)
-    readonly property real wideWidth: timeLabel.implicitWidth + 2 * (sideWidth + gap) + 2 * pad
+    readonly property real restWidth: timeLabel.implicitWidth + 2 * pad + extraRight
+    readonly property real wideWidth: timeLabel.implicitWidth + extraRight + 2 * (sideWidth + gap) + 2 * pad
 
     // By default the slot follows the pill: as narrow as the time at rest, growing as the pill
     // springs open. With "reserve space" it is always as wide as the open pill, so neighbouring
@@ -101,7 +108,15 @@ Item {
     property double cardClosedAt: 0
     property string closedMode: ""
 
+    function timerAt(x) {
+        const pos = timerRow.mapToItem(pill, 0, 0);
+        const margin = Math.round(fontSize * 0.35);
+        return x >= pos.x - margin && x <= pos.x + timerRow.width + margin;
+    }
     function zoneAt(x) {
+        if (timerAt(x)) {
+            return "pomodoro";
+        }
         if (!wide) {
             return "player";
         }
@@ -155,8 +170,8 @@ Item {
         Text {
             id: timeLabel
             anchors.centerIn: parent
-            // Make room for the equalizer on the right while resting.
-            anchors.horizontalCenterOffset: island.eqVisible ? -(island.eqWidth + island.eqGap) / 2 : 0
+            // Centre the time together with the equalizer and timer chip on its right.
+            anchors.horizontalCenterOffset: -island.extraRight / 2
             Behavior on anchors.horizontalCenterOffset { NumberAnimation { duration: 220; easing.type: Easing.OutCubic } }
             text: island.app.timeText
             color: island.mainColor
@@ -167,16 +182,49 @@ Item {
             Behavior on opacity { NumberAnimation { duration: 180 } }
         }
 
-        Equalizer {
+        Row {
+            id: rightRow
             anchors.left: timeLabel.right
-            anchors.leftMargin: island.eqGap
+            anchors.leftMargin: island.rightGap
             anchors.verticalCenter: parent.verticalCenter
-            width: island.eqWidth
-            height: Math.round(island.fontSize * 0.85)
-            running: island.eqVisible
-            color: island.sideColor
-            opacity: island.eqVisible ? 1 : 0
+            spacing: island.rightGap
+            opacity: island.toast ? 0 : 1
             Behavior on opacity { NumberAnimation { duration: 180 } }
+
+            Equalizer {
+                anchors.verticalCenter: parent.verticalCenter
+                width: island.eqWidth
+                height: Math.round(island.fontSize * 0.85)
+                running: island.eqVisible
+                color: island.sideColor
+                opacity: island.eqVisible ? 1 : 0
+                visible: opacity > 0
+                Behavior on opacity { NumberAnimation { duration: 180 } }
+            }
+
+            Row {
+                id: timerRow
+                anchors.verticalCenter: parent.verticalCenter
+                spacing: Math.round(island.fontSize * 0.25)
+
+                Kirigami.Icon {
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: Math.round(island.fontSize * 0.95)
+                    height: width
+                    source: "chronometer"
+                    isMask: true
+                    color: island.sideColor
+                }
+                Text {
+                    anchors.verticalCenter: parent.verticalCenter
+                    visible: island.timerStarted
+                    text: island.timerStarted && island.pomodoro ? island.pomodoro.timeText : ""
+                    color: island.sideColor
+                    font.pixelSize: Math.round(island.fontSize * 0.8)
+                    font.weight: Font.Medium
+                    font.features: { "tnum": 1 }
+                }
+            }
         }
 
         Row {

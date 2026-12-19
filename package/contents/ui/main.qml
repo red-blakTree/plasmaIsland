@@ -132,6 +132,17 @@ PlasmoidItem {
     }
     readonly property alias weather: weather
 
+    // --- Pomodoro --------------------------------------------------------
+    Pomodoro {
+        id: pomodoroTimer
+        workMinutes: Plasmoid.configuration.pomodoroWork
+        shortMinutes: Plasmoid.configuration.pomodoroShort
+        longMinutes: Plasmoid.configuration.pomodoroLong
+        rounds: Plasmoid.configuration.pomodoroRounds
+        autoStart: Plasmoid.configuration.pomodoroAutoStart
+    }
+    readonly property alias pomodoro: pomodoroTimer
+
     // --- Media -----------------------------------------------------------
     // Row 0 of the model is Plasma's multiplexer: it follows whichever player is active.
     Mpris.Mpris2Model {
