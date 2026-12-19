@@ -8,6 +8,11 @@ ConfigModel {
         source: "configGeneral.qml"
     }
     ConfigCategory {
+        name: i18n("Pomodoro")
+        icon: "chronometer"
+        source: "configPomodoro.qml"
+    }
+    ConfigCategory {
         name: i18n("Time Zones")
         icon: "preferences-system-time"
         source: "configTimeZones.qml"

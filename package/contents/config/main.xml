@@ -58,5 +58,28 @@
         <entry name="showTrackToast" type="Bool">
             <default>true</default>
         </entry>
+        <entry name="pomodoroWork" type="Int">
+            <default>25</default>
+            <min>1</min>
+            <max>180</max>
+        </entry>
+        <entry name="pomodoroShort" type="Int">
+            <default>5</default>
+            <min>1</min>
+            <max>60</max>
+        </entry>
+        <entry name="pomodoroLong" type="Int">
+            <default>15</default>
+            <min>1</min>
+            <max>120</max>
+        </entry>
+        <entry name="pomodoroRounds" type="Int">
+            <default>4</default>
+            <min>1</min>
+            <max>12</max>
+        </entry>
+        <entry name="pomodoroAutoStart" type="Bool">
+            <default>true</default>
+        </entry>
     </group>
 </kcfg>
