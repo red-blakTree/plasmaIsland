@@ -13,6 +13,7 @@ KCM.SimpleKCM {
     property alias cfg_pomodoroShort: shortBox.value
     property alias cfg_pomodoroLong: longBox.value
     property alias cfg_pomodoroRounds: roundsBox.value
+    property alias cfg_pomodoroSessionRounds: sessionBox.value
     property alias cfg_pomodoroAutoStart: autoBox.checked
 
     Translator { id: t; language: page.cfg_language }
@@ -42,6 +43,22 @@ KCM.SimpleKCM {
             textFromValue: (value, locale) => t.tr("%1 min", value)
             valueFromText: (text, locale) => parseInt(text) || 15
         }
+        QQC2.SpinBox {
+            id: sessionBox
+            Kirigami.FormData.label: t.tr("Rounds:")
+            from: 1
+            to: 12
+            textFromValue: (value, locale) => t.tr("%1 rounds", value)
+            valueFromText: (text, locale) => parseInt(text) || 4
+        }
+        QQC2.Label {
+            text: t.tr("One round is a focus period plus its break.")
+            opacity: 0.7
+            font: Kirigami.Theme.smallFont
+            wrapMode: Text.WordWrap
+            Layout.maximumWidth: Kirigami.Units.gridUnit * 22
+        }
+
         QQC2.SpinBox {
             id: roundsBox
             Kirigami.FormData.label: t.tr("Long break after:")

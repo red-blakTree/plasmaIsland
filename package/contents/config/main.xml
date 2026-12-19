@@ -78,6 +78,11 @@
             <min>1</min>
             <max>12</max>
         </entry>
+        <entry name="pomodoroSessionRounds" type="Int">
+            <default>4</default>
+            <min>1</min>
+            <max>12</max>
+        </entry>
         <entry name="pomodoroAutoStart" type="Bool">
             <default>true</default>
         </entry>

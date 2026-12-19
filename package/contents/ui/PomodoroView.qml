@@ -24,14 +24,18 @@ Item {
         return phase === "short" ? t.tr("Short break")
              : phase === "long" ? t.tr("Long break") : t.tr("Focus");
     }
+    function phaseText() {
+        return view.pomodoro && view.pomodoro.finished
+            ? t.tr("Finished") : view.phaseLabel(view.pomodoro ? view.pomodoro.phase : "work");
+    }
     function roundLabel() {
         const p = view.pomodoro;
         if (!p) {
             return "";
         }
-        const rounds = Math.max(1, p.rounds);
-        const current = Math.min(Math.max(1, p.done + (p.phase === "work" ? 1 : 0)), rounds);
-        return t.tr("Round %1 of %2", current, rounds);
+        const total = Math.max(1, p.sessionRounds);
+        const current = p.finished ? total : Math.min(total, p.completedRounds + 1);
+        return t.tr("Round %1 of %2", current, total);
     }
 
     ColumnLayout {
@@ -46,7 +50,7 @@ Item {
             spacing: 8 * view.u
             Text {
                 Layout.fillWidth: true
-                text: view.pomodoro ? view.phaseLabel(view.pomodoro.phase) : ""
+                text: view.pomodoro ? view.phaseText() : ""
                 color: "white"
                 font.pixelSize: Math.round(15 * view.u)
                 font.weight: Font.DemiBold
@@ -95,6 +99,7 @@ Item {
             }
             PomButton {
                 label: t.tr("Skip")
+                enabled: view.pomodoro && !view.pomodoro.finished
                 onClicked: view.pomodoro.skip()
             }
             PomButton {
@@ -114,6 +119,7 @@ Item {
         color: area.containsMouse ? "#2c2c32" : "transparent"
         border.width: 1
         border.color: Qt.rgba(1, 1, 1, 0.14)
+        opacity: button.enabled ? 1 : 0.4
         Text {
             id: labelText
             anchors.centerIn: parent
@@ -125,6 +131,7 @@ Item {
         MouseArea {
             id: area
             anchors.fill: parent
+            enabled: button.enabled
             hoverEnabled: true
             cursorShape: Qt.PointingHandCursor
             onClicked: button.clicked()

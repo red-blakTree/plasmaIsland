@@ -139,6 +139,7 @@ PlasmoidItem {
         shortMinutes: Plasmoid.configuration.pomodoroShort
         longMinutes: Plasmoid.configuration.pomodoroLong
         rounds: Plasmoid.configuration.pomodoroRounds
+        sessionRounds: Plasmoid.configuration.pomodoroSessionRounds
         autoStart: Plasmoid.configuration.pomodoroAutoStart
     }
     readonly property alias pomodoro: pomodoroTimer
